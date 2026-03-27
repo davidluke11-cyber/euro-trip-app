@@ -1,0 +1,124 @@
+{
+    "tripName": "EuroTrip 2026",
+    "startDate": "2026-03-29",
+    "endDate": "2026-04-08",
+    "itinerary": [
+      {
+        "day": 1,
+        "date": "Sun, Mar 29",
+        "location": "Transit",
+        "stay": null,
+        "driving": null,
+        "activities": [
+          { "type": "Flight", "title": "Flight leaves SLC", "time": "9:36 AM", "details": "Delta DL1095 / KLM DL9383" }
+        ]
+      },
+      {
+        "day": 2,
+        "date": "Mon, Mar 30",
+        "location": "Split, Croatia",
+        "stay": "Hotel Agava",
+        "driving": null,
+        "activities": [
+          { "type": "Flight", "title": "Arrive in Split", "time": "12:05 PM", "details": "SPU Airport" },
+          { "type": "Rental Car", "title": "Pick up Avingo Car", "time": "1:00 PM", "details": "Peugeot 5008 - Terminal Desk" },
+          { "type": "Leisure", "title": "Relax & Enjoy the Riva", "time": "Afternoon", "details": "Walk the waterfront promenade" }
+        ]
+      },
+      {
+        "day": 3,
+        "date": "Tue, Mar 31",
+        "location": "Ljubljana, Slovenia",
+        "stay": "Four Points by Sheraton Ljubljana Mons",
+        "driving": { "route": "Split → Predjama Castle → Ljubljana", "time": "~6 hrs total" },
+        "activities": [
+          { "type": "Logistics", "title": "Slovenia E-Vignette Required", "time": "Morning", "details": "Purchase before crossing border" },
+          { "type": "Sightseeing", "title": "Predjama Castle", "time": "Midday", "details": "Castle built into a cave" }
+        ]
+      },
+      {
+        "day": 4,
+        "date": "Wed, Apr 01",
+        "location": "Lake Bled, Slovenia",
+        "stay": "TBD - Lake Bled",
+        "driving": { "route": "Ljubljana → Lake Bled", "time": "45 min" },
+        "activities": [
+          { "type": "Sightseeing", "title": "Morning in Ljubljana", "time": "Morning", "details": "Explore city center" },
+          { "type": "Travel", "title": "Afternoon trip to Lake Bled", "time": "Afternoon", "details": "Pletna boat to the island" }
+        ]
+      },
+      {
+        "day": 5,
+        "date": "Thu, Apr 02",
+        "location": "Salzburg, Austria",
+        "stay": "TBD - Salzburg",
+        "driving": { "route": "Lake Bled → Hallstatt → Salzburg", "time": "~4.2 hrs total" },
+        "activities": [
+          { "type": "Logistics", "title": "Austria Vignette Required", "time": "Morning", "details": "Buy 10-day digital pass" },
+          { "type": "Sightseeing", "title": "Stop in Hallstatt", "time": "Midday", "details": "Famous alpine village views" }
+        ]
+      },
+      {
+        "day": 6,
+        "date": "Fri, Apr 03",
+        "location": "Salzburg, Austria",
+        "stay": "TBD - Salzburg",
+        "driving": null,
+        "activities": [
+          { "type": "Leisure", "title": "Full Day in Salzburg", "time": "All Day", "details": "Mozart's birthplace, Hohensalzburg Fortress" }
+        ]
+      },
+      {
+        "day": 7,
+        "date": "Sat, Apr 04",
+        "location": "Venice, Italy",
+        "stay": "TBD - Venice",
+        "driving": { "route": "Salzburg → Lienz → Cortina → Venice", "time": "~6 hrs total" },
+        "activities": [
+          { "type": "Scenic Drive", "title": "Drive the Dolomites", "time": "Midday", "details": "Pass through Cortina d'Ampezzo" }
+        ]
+      },
+      {
+        "day": 8,
+        "date": "Sun, Apr 05",
+        "location": "Venice, Italy",
+        "stay": "TBD - Venice",
+        "driving": null,
+        "activities": [
+          { "type": "Holiday", "title": "Easter Sunday in Venice", "time": "All Day", "details": "Expect crowds and holiday hours" },
+          { "type": "Experience", "title": "Italian Cooking Class", "time": "Evening", "details": "Pasta & Tiramisu making (Needs Booking!)" }
+        ]
+      },
+      {
+        "day": 9,
+        "date": "Mon, Apr 06",
+        "location": "Rijeka, Croatia",
+        "stay": "TBD - Rijeka",
+        "driving": { "route": "Venice → Rijeka", "time": "2 hrs 55 min" },
+        "activities": [
+          { "type": "Travel", "title": "Drive back to Croatia", "time": "Morning", "details": "Crossing Italy/Slovenia/Croatia borders" }
+        ]
+      },
+      {
+        "day": 10,
+        "date": "Tue, Apr 07",
+        "location": "Split, Croatia",
+        "stay": "TBD - Split",
+        "driving": { "route": "Rijeka → Split", "time": "4 hrs 4 min" },
+        "activities": [
+          { "type": "Travel", "title": "Coastal Drive south", "time": "Daytime", "details": "Scenic drive down the Dalmatian coast" }
+        ]
+      },
+      {
+        "day": 11,
+        "date": "Wed, Apr 08",
+        "location": "Departure",
+        "stay": null,
+        "driving": null,
+        "activities": [
+          { "type": "Leisure", "title": "Last Morning in Split", "time": "Morning", "details": "Grab final coffee on the Riva" },
+          { "type": "Flight", "title": "Flight Departs", "time": "12:50 PM", "details": "SPU Airport" }
+        ]
+      }
+    ]
+  }

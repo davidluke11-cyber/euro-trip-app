@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euro Trip — Day 1 Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-gradient {
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.82) 0%,
+        rgba(0,0,0,0.45) 40%,
+        rgba(0,0,0,0.12) 100%
+      );
+    }
+    .flight-dash {
+      background: repeating-linear-gradient(
+        90deg,
+        currentColor 0px,
+        currentColor 5px,
+        transparent 5px,
+        transparent 12px
+      );
+      height: 2px;
+      opacity: 0.35;
+    }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .checklist-item:checked + .checklist-text {
+      text-decoration: line-through;
+      color: rgb(156 163 175); /* gray-400 */
+    }
+    .dark .checklist-item:checked + .checklist-text {
+      color: rgb(100 116 139); /* slate-500 */
+    }
+    .tile {
+      animation: tile-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tile-rise {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-slate-900 min-h-screen text-gray-900 dark:text-white antialiased transition-colors duration-300">
+
+  <!-- ================= NAV ================= -->
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center">
+        <i data-lucide="map" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">EuroTrip</span>
+      <span class="text-xs font-medium text-gray-400 dark:text-slate-500 ml-0.5 mt-0.5">Day 1</span>
+    </div>
+
+    <!-- Dark-mode toggle -->
+    <button
+      id="theme-toggle"
+      class="relative w-16 h-9 rounded-full bg-gray-200 dark:bg-slate-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 cursor-pointer"
+      aria-label="Toggle dark mode"
+    >
+      <span
+        id="toggle-knob"
+        class="absolute top-1 left-1 w-7 h-7 rounded-full bg-white shadow-md flex items-center justify-center transition-transform duration-300"
+      >
+        <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500 block dark:hidden"></i>
+        <i data-lucide="moon" class="w-3.5 h-3.5 text-slate-300 hidden dark:block"></i>
+      </span>
+    </button>
+  </nav>
+
+  <!-- ================= HEADER ================= -->
+  <header class="max-w-6xl mx-auto px-5 sm:px-8 pt-4 pb-6 tile" style="animation-delay:0.05s">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+      Your Itinerary
+    </h1>
+    <p class="text-gray-500 dark:text-slate-400 mt-1.5 text-sm sm:text-base max-w-lg">
+      Flights, hotel, rental car, and border tolls — everything for landing in Split.
+    </p>
+  </header>
+
+  <!-- ================= DATE RIBBON ================= -->
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 mb-6 tile" style="animation-delay:0.08s">
+    <div id="date-ribbon" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+    </div>
+  </div>
+
+  <!-- ================= BENTO GRID ================= -->
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-min">
+
+      <!-- ======================================
+           HOTEL  (hero — spans 2 cols on lg)
+           ====================================== -->
+      <div
+        class="md:col-span-2 relative rounded-3xl overflow-hidden min-h-[340px] sm:min-h-[380px] group tile"
+        style="animation-delay:0.10s"
+      >
+        <!-- Background image -->
+        <img
+          src="https://loremflickr.com/800/600/mediterranean,resort"
+          alt="Hotel Agava — Split"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        <!-- Gradient overlay -->
+        <div class="hero-gradient absolute inset-0"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 h-full flex flex-col justify-end p-7 sm:p-9">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 text-[11px] font-semibold tracking-widest uppercase mb-3">
+            <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+            Accommodation
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Hotel Agava — Split
+          </h2>
+          <p class="text-white/60 text-sm mt-1.5 max-w-md">
+            Boutique hotel nestled inside Diocletian's Palace walls. Steps from the Riva waterfront.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <a
+              href="https://hotelagavasplit.com/"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors duration-200 shadow-lg shadow-emerald-500/25"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Visit Now
+            </a>
+            <span class="flex items-center gap-1.5 text-white/50 text-xs">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              Diocletian's Palace, Split
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================
+           FLIGHT
+           ====================================== -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none dark:border dark:border-white/10 p-6 sm:p-7 flex flex-col tile"
+        style="animation-delay:0.18s"
+      >
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/15 flex items-center justify-center">
+              <i data-lucide="plane" class="w-5 h-5 text-emerald-500"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold">Flight</h2>
+              <p class="text-[11px] text-gray-400 dark:text-slate-500 leading-tight">Transatlantic</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase tracking-wide">Confirmed</span>
+        </div>
+
+        <!-- Flight codes -->
+        <div class="flex items-center gap-2 mb-5">
+          <span class="text-xs font-mono font-medium text-gray-600 dark:text-slate-300 bg-gray-100 dark:bg-white/5 px-2.5 py-1 rounded-lg">DL 1095</span>
+          <span class="text-gray-300 dark:text-slate-600 text-xs">/</span>
+          <span class="text-xs font-mono font-medium text-gray-600 dark:text-slate-300 bg-gray-100 dark:bg-white/5 px-2.5 py-1 rounded-lg">DL 9383</span>
+        </div>
+
+        <!-- Route visual -->
+        <div class="flex items-center gap-3 flex-1">
+          <div class="text-center shrink-0">
+            <p class="text-2xl font-extrabold tracking-tight">SLC</p>
+            <p class="text-[10px] text-gray-400 dark:text-slate-500 mt-0.5">Salt Lake City</p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center gap-1 px-1">
+            <div class="flex items-center w-full gap-1.5">
+              <div class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></div>
+              <div class="flight-dash flex-1 text-emerald-500"></div>
+              <i data-lucide="plane" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <div class="flight-dash flex-1 text-emerald-500"></div>
+              <div class="w-2 h-2 rounded-full border-2 border-emerald-500 shrink-0"></div>
+            </div>
+            <span class="text-[10px] text-gray-400 dark:text-slate-500">1 stop</span>
+          </div>
+
+          <div class="text-center shrink-0">
+            <p class="text-2xl font-extrabold tracking-tight">SPU</p>
+            <p class="text-[10px] text-gray-400 dark:text-slate-500 mt-0.5">Split</p>
+          </div>
+        </div>
+
+        <!-- Countdown & Times -->
+        <div class="mt-5 pt-4 border-t border-gray-100 dark:border-white/5">
+          <!-- Live Countdown -->
+          <div class="mb-4">
+            <p class="text-[10px] uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">T-Minus</p>
+            <div id="countdown" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+              Loading...
+            </div>
+          </div>
+          
+          <!-- Static Times -->
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-0.5">Departs</p>
+              <p class="text-sm font-bold">9:36 AM <span class="text-gray-400 dark:text-slate-500 font-normal text-xs">MDT</span></p>
+            </div>
+            <div class="text-right">
+              <p class="text-[10px] uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-0.5">Arrives</p>
+              <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400">12:05 PM <span class="font-normal text-xs opacity-70">+1d</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================
+           CAR RENTAL
+           ====================================== -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none dark:border dark:border-white/10 p-6 sm:p-7 flex flex-col tile"
+        style="animation-delay:0.26s"
+      >
+        <!-- Header -->
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/15 flex items-center justify-center">
+            <i data-lucide="car" class="w-5 h-5 text-emerald-500"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold">Car Rental</h2>
+            <p class="text-[11px] text-gray-400 dark:text-slate-500 leading-tight">Avingo</p>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="flex-1 space-y-3">
+          <div class="flex items-center gap-3 bg-gray-50 dark:bg-white/5 rounded-2xl px-4 py-3">
+            <i data-lucide="truck" class="w-5 h-5 text-gray-400 dark:text-slate-400 shrink-0"></i>
+            <div>
+              <p class="text-sm font-semibold">Peugeot 5008</p>
+              <p class="text-[11px] text-gray-400 dark:text-slate-500">7-seat SUV · Automatic · Diesel</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-gray-50 dark:bg-white/5 rounded-2xl px-4 py-3">
+            <i data-lucide="map-pin" class="w-5 h-5 text-gray-400 dark:text-slate-400 shrink-0"></i>
+            <div>
+              <p class="text-sm font-semibold">SPU Airport Desk</p>
+              <p class="text-[11px] text-gray-400 dark:text-slate-500">Pick up on arrival</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center gap-2.5 mt-6">
+          <a
+            href="tel:+38521895075"
+            class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200 shadow-lg shadow-emerald-500/20"
+          >
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            Call Desk
+          </a>
+          <a
+            href="https://www.google.com/maps/search/Avingo+Split+Airport"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-white/5 text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+          >
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- ======================================
+           BORDER TOLLS
+           ====================================== -->
+      <div
+        class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none dark:border dark:border-white/10 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-6 tile"
+        style="animation-delay:0.34s"
+      >
+        <!-- Left side -->
+        <div class="flex-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-orange-500"></i>
+            </div>
+            <div>
+              <h2 class="text-sm font-bold">Border Tolls</h2>
+              <p class="text-[11px] text-gray-400 dark:text-slate-500 leading-tight">Required before driving</p>
+            </div>
+          </div>
+
+          <div class="bg-orange-50 dark:bg-orange-500/10 rounded-2xl px-4 py-3.5 mb-4">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-orange-500/15 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="receipt" class="w-4 h-4 text-orange-500"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-orange-700 dark:text-orange-400">Slovenia E-Vignette</p>
+                <p class="text-[11px] text-orange-600/70 dark:text-orange-400/60 mt-0.5 leading-relaxed">
+                  Digital toll sticker required for all vehicles on Slovenian motorways. Purchase online before crossing the border.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-gray-400 dark:text-slate-500">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              7-day pass: ~€15
+            </span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+              Linked to license plate
+            </span>
+          </div>
+        </div>
+
+        <!-- Right side / CTA -->
+        <div class="flex sm:flex-col items-center sm:items-end gap-3 shrink-0">
+          <a
+            href="https://evinjeta.dars.si"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors duration-200 shadow-lg shadow-orange-500/25"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            Buy Now
+          </a>
+          <p class="text-[10px] text-gray-400 dark:text-slate-500 text-right hidden sm:block">
+            evinjeta.dars.si
+          </p>
+        </div>
+      </div>
+
+      <!-- ======================================
+           PRE-FLIGHT CHECKLIST
+           ====================================== -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-gray-200/50 dark:shadow-none dark:border dark:border-white/10 p-6 sm:p-7 flex flex-col tile"
+        style="animation-delay:0.42s"
+      >
+        <!-- Header -->
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/15 flex items-center justify-center">
+            <i data-lucide="list-checks" class="w-5 h-5 text-emerald-500"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold">Pre-Flight Checklist</h2>
+            <p class="text-[11px] text-gray-400 dark:text-slate-500 leading-tight">Action Center</p>
+          </div>
+        </div>
+
+        <!-- Checklist Items -->
+        <div class="space-y-3 flex-1">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input 
+              type="checkbox" 
+              class="checklist-item w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-2 focus:ring-offset-0 bg-transparent"
+              data-key="checkin-delta"
+            />
+            <span class="checklist-text text-sm font-medium transition-all duration-200">
+              Check-in Delta (24h prior)
+            </span>
+          </label>
+
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input 
+              type="checkbox" 
+              class="checklist-item w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-2 focus:ring-offset-0 bg-transparent"
+              data-key="delta-preflight"
+            />
+            <span class="checklist-text text-sm font-medium transition-all duration-200">
+              Complete Delta pre-flight (scan passports)
+            </span>
+          </label>
+
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input 
+              type="checkbox" 
+              class="checklist-item w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-2 focus:ring-offset-0 bg-transparent"
+              data-key="pack-passports"
+            />
+            <span class="checklist-text text-sm font-medium transition-all duration-200">
+              Pack Passports
+            </span>
+          </label>
+
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input 
+              type="checkbox" 
+              class="checklist-item w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-2 focus:ring-offset-0 bg-transparent"
+              data-key="confirm-avingo"
+            />
+            <span class="checklist-text text-sm font-medium transition-all duration-200">
+              Confirm Avingo Car
+            </span>
+          </label>
+
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input 
+              type="checkbox" 
+              class="checklist-item w-5 h-5 rounded-lg border-2 border-gray-300 dark:border-slate-600 text-emerald-500 focus:ring-emerald-500 focus:ring-2 focus:ring-offset-0 bg-transparent"
+              data-key="download-maps"
+            />
+            <span class="checklist-text text-sm font-medium transition-all duration-200">
+              Download Offline Maps
+            </span>
+          </label>
+        </div>
+
+        <!-- Progress indicator -->
+        <div class="mt-5 pt-4 border-t border-gray-100 dark:border-white/5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-400 dark:text-slate-500">Progress</span>
+            <span id="checklist-progress" class="font-semibold text-emerald-600 dark:text-emerald-400">0/5 Complete</span>
+          </div>
+          <div class="mt-2 w-full bg-gray-200 dark:bg-slate-700 rounded-full h-2">
+            <div id="progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    lucide.createIcons();
+
+    /* ---- Theme toggle ---- */
+    const toggle = document.getElementById('theme-toggle');
+    const knob = document.getElementById('toggle-knob');
+    const html = document.documentElement;
+
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    }
+
+    function updateKnob() {
+      knob.style.transform = html.classList.contains('dark')
+        ? 'translateX(1.75rem)'
+        : 'translateX(0)';
+    }
+    updateKnob();
+
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+      updateKnob();
+      lucide.createIcons();
+      // Update checklist visuals for theme change
+      if (window.updateChecklistVisuals) window.updateChecklistVisuals();
+    });
+
+    /* ---- Date Ribbon ---- */
+    (function buildRibbon() {
+      const ribbon = document.getElementById('date-ribbon');
+      const activeDate = new Date(2026, 2, 30); // Mar 30, 2026 — Day 1
+
+      const start = new Date(activeDate);
+      start.setDate(start.getDate() - 3);
+
+      const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+      for (let i = 0; i < 9; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+
+        const isActive = d.toDateString() === activeDate.toDateString();
+        const dayNum = d.getDate();
+        const dayName = dayNames[d.getDay()];
+        const monthName = monthNames[d.getMonth()];
+
+        const btn = document.createElement('button');
+        btn.className = [
+          'flex flex-col items-center shrink-0 w-16 py-2.5 rounded-2xl transition-all duration-200 cursor-pointer',
+          isActive
+            ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30'
+            : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-700 shadow-sm shadow-gray-200/40 dark:shadow-none dark:border dark:border-white/5'
+        ].join(' ');
+
+        btn.innerHTML =
+          '<span class="text-[10px] font-semibold uppercase tracking-wide ' + (isActive ? 'text-emerald-100' : '') + '">' + dayName + '</span>' +
+          '<span class="text-lg font-extrabold leading-none mt-0.5">' + dayNum + '</span>' +
+          '<span class="text-[10px] ' + (isActive ? 'text-emerald-100' : 'text-gray-400 dark:text-slate-500') + '">' + monthName + '</span>';
+
+        ribbon.appendChild(btn);
+      }
+
+      const activeBtn = ribbon.querySelector('.bg-emerald-500');
+      if (activeBtn) {
+        requestAnimationFrame(() => {
+          activeBtn.scrollIntoView({ inline: 'center', behavior: 'instant' });
+        });
+      }
+    })();
+
+    /* ---- Live Countdown Timer ---- */
+    (function initCountdown() {
+      const countdownEl = document.getElementById('countdown');
+      const targetDate = new Date('2026-03-29T09:36:00-06:00'); // March 29, 2026, 9:36 AM MDT
+
+      function updateCountdown() {
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          countdownEl.textContent = 'Departed!';
+          countdownEl.className = countdownEl.className.replace('text-emerald-600 dark:text-emerald-400', 'text-orange-500');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        let display = '';
+        if (days > 0) display += `${days} Days, `;
+        if (hours > 0 || days > 0) display += `${hours} Hrs, `;
+        display += `${minutes} Mins`;
+
+        countdownEl.textContent = display;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+
+    /* ---- Persistent Checklist ---- */
+    (function initChecklist() {
+      const checkboxes = document.querySelectorAll('.checklist-item');
+      const progressEl = document.getElementById('checklist-progress');
+      const progressBar = document.getElementById('progress-bar');
+      
+      // Load saved states from localStorage
+      function loadChecklistState() {
+        checkboxes.forEach(checkbox => {
+          const key = checkbox.dataset.key;
+          const saved = localStorage.getItem(`checklist-${key}`);
+          if (saved === 'true') {
+            checkbox.checked = true;
+          }
+        });
+        updateProgress();
+      }
+
+      // Save state to localStorage
+      function saveChecklistState(key, checked) {
+        localStorage.setItem(`checklist-${key}`, checked.toString());
+      }
+
+      // Update progress indicator
+      function updateProgress() {
+        const total = checkboxes.length;
+        const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+        const percentage = (completed / total) * 100;
+
+        progressEl.textContent = `${completed}/${total} Complete`;
+        progressBar.style.width = `${percentage}%`;
+
+        // Add celebration effect when all complete
+        if (completed === total && completed > 0) {
+          progressBar.classList.add('animate-pulse');
+          setTimeout(() => progressBar.classList.remove('animate-pulse'), 2000);
+        }
+      }
+
+      // Update visual state of checklist items
+      function updateItemVisuals() {
+        checkboxes.forEach(checkbox => {
+          const textSpan = checkbox.nextElementSibling;
+          if (checkbox.checked) {
+            textSpan.style.textDecoration = 'line-through';
+            textSpan.style.color = document.documentElement.classList.contains('dark') 
+              ? 'rgb(100 116 139)' // slate-500
+              : 'rgb(156 163 175)'; // gray-400
+          } else {
+            textSpan.style.textDecoration = 'none';
+            textSpan.style.color = '';
+          }
+        });
+      }
+
+      // Add event listeners
+      checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+          const key = this.dataset.key;
+          saveChecklistState(key, this.checked);
+          updateProgress();
+          updateItemVisuals();
+        });
+      });
+
+      // Initialize
+      loadChecklistState();
+      updateItemVisuals();
+
+      // Expose function globally for theme changes
+      window.updateChecklistVisuals = updateItemVisuals;
+    })();
+  </script>
+</body>
+</html>
